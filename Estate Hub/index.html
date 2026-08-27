@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EstateHub – Manage Your Properties With Ease</title>
+  <meta name="description" content="EstateHub is a modern real estate agent dashboard to list, manage, and grow your property business all in one place." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       PAGE 1: LOGIN / SIGN IN  (#login-page)
+  ═══════════════════════════════════════════════════ -->
+  <section id="login-page" class="page active">
+    <div class="login-wrapper">
+
+      <!-- Left Branding Panel -->
+      <div class="login-left">
+        <div class="login-brand">
+          <div class="brand-logo">
+            <i class="fa-solid fa-house-chimney"></i>
+            <span>EstateHub</span>
+          </div>
+          <p class="brand-tagline">Property Management Simplified</p>
+        </div>
+        <div class="login-hero-text">
+          <h1>Manage Your Properties<br /><span>With Ease</span></h1>
+          <div class="hero-divider"></div>
+          <p>List, manage and grow your real estate business all in one place.</p>
+        </div>
+        <div class="login-stats">
+          <div class="login-stat-card">
+            <i class="fa-solid fa-building"></i>
+            <div>
+              <strong>2,400+</strong>
+              <span>Properties Listed</span>
+            </div>
+          </div>
+          <div class="login-stat-card">
+            <i class="fa-solid fa-users"></i>
+            <div>
+              <strong>1,200+</strong>
+              <span>Active Agents</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Card -->
+      <div class="login-right">
+        <div class="auth-card">
+          <div class="auth-avatar">
+            <i class="fa-regular fa-user"></i>
+          </div>
+
+          <h2 class="auth-title">Welcome Back</h2>
+          <p class="auth-subtitle">Sign in to your agent account</p>
+
+          <form id="login-form" class="auth-form" onsubmit="return false;">
+
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-envelope input-icon"></i>
+                <input type="email" id="login-email" placeholder="Enter your email" autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" />
+                <button type="button" class="toggle-password" id="toggle-pwd-btn" aria-label="Toggle password visibility">
+                  <i class="fa-regular fa-eye" id="pwd-eye-icon"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-options">
+              <label class="remember-label" for="remember-me">
+                <input type="checkbox" id="remember-me" />
+                <span class="custom-checkbox"></span>
+                Remember me
+              </label>
+              <a href="#" class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <button type="button" id="sign-in-btn" class="btn btn-primary btn-block">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i>
+              Sign In
+            </button>
+
+            <div class="auth-divider"><span>OR</span></div>
+
+            <button type="button" id="google-sign-in-btn" class="btn btn-google btn-block">
+              <svg class="google-icon" viewBox="0 0 24 24" width="20" height="20">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+              Sign in with Google
+            </button>
+
+          </form>
+
+          <p class="auth-footer">Don't have an account? <a href="#" class="signup-link">Sign up</a></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       APP SHELL: PAGES 2-4 (Sidebar + Content)
+  ═══════════════════════════════════════════════════ -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+          <i class="fa-solid fa-house-chimney"></i>
+        </div>
+        <div>
+          <span class="sidebar-logo-name">EstateHub</span>
+          <span class="sidebar-logo-sub">Agent Dashboard</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <ul>
+          <li>
+            <a href="#" class="nav-link active" id="nav-dashboard" onclick="navigateTo('dashboard-page'); return false;">
+              <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" id="nav-properties" onclick="navigateTo('my-properties-page'); return false;">
+              <i class="fa-solid fa-building"></i><span>My Properties</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" id="nav-add-property" onclick="navigateTo('add-property-page'); return false;">
+              <i class="fa-solid fa-circle-plus"></i><span>Add Property</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link">
+              <i class="fa-regular fa-message"></i><span>Inquiries</span>
+              <span class="nav-badge">4</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link">
+              <i class="fa-regular fa-heart"></i><span>Favorites</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link">
+              <i class="fa-regular fa-user"></i><span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link">
+              <i class="fa-solid fa-gear"></i><span>Settings</span>
+            </a>
+          </li>
+          <li class="nav-divider"></li>
+          <li>
+            <a href="#" class="nav-link nav-logout" id="logout-btn">
+              <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-profile">
+        <div class="sidebar-avatar" id="sidebar-avatar">--</div>
+        <div class="sidebar-profile-info">
+          <strong id="sidebar-user-name">Agent</strong>
+          <span>Agent</span>
+        </div>
+        <i class="fa-solid fa-chevron-up sidebar-chevron"></i>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+
+      <!-- Top Navbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-root">Dashboard</span>
+            <i class="fa-solid fa-chevron-right breadcrumb-sep"></i>
+            <span id="breadcrumb-current">Dashboard</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-icon-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge">3</span>
+          </button>
+          <div class="topbar-profile">
+            <div class="topbar-avatar" id="topbar-avatar">--</div>
+            <span class="topbar-name" id="topbar-user-name">Agent</span>
+            <i class="fa-solid fa-chevron-down topbar-chevron"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- ── PAGE 2: DASHBOARD ── -->
+      <main id="dashboard-page" class="page-content active" role="main">
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <p class="page-subtitle" id="dashboard-subtitle">Welcome back! Here's what's happening today.</p>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card metric-blue">
+            <div class="metric-icon-wrap metric-icon-blue"><i class="fa-solid fa-house"></i></div>
+            <div class="metric-info">
+              <span class="metric-label">Total Properties</span>
+              <strong class="metric-value">24</strong>
+              <a href="#" class="metric-link" onclick="navigateTo('my-properties-page'); return false;">View all properties <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="metric-card metric-green">
+            <div class="metric-icon-wrap metric-icon-green"><i class="fa-regular fa-eye"></i></div>
+            <div class="metric-info">
+              <span class="metric-label">Total Views</span>
+              <strong class="metric-value">1,256</strong>
+              <span class="metric-growth positive"><i class="fa-solid fa-arrow-trend-up"></i> +12% this month</span>
+            </div>
+          </div>
+          <div class="metric-card metric-purple">
+            <div class="metric-icon-wrap metric-icon-purple"><i class="fa-regular fa-message"></i></div>
+            <div class="metric-info">
+              <span class="metric-label">Total Inquiries</span>
+              <strong class="metric-value">48</strong>
+              <span class="metric-growth positive"><i class="fa-solid fa-arrow-trend-up"></i> +8% this month</span>
+            </div>
+          </div>
+          <div class="metric-card metric-orange">
+            <div class="metric-icon-wrap metric-icon-orange"><i class="fa-regular fa-heart"></i></div>
+            <div class="metric-info">
+              <span class="metric-label">Total Favorites</span>
+              <strong class="metric-value">102</strong>
+              <span class="metric-growth positive"><i class="fa-solid fa-arrow-trend-up"></i> +15% this month</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-two-col">
+          <!-- Left: Properties Table -->
+          <div class="dashboard-col dashboard-col-left">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">My Properties</h2>
+                <a href="#" class="card-action-link" onclick="navigateTo('my-properties-page'); return false;">View all</a>
+              </div>
+              <div class="table-wrapper">
+                <table class="property-table" aria-label="My properties list">
+                  <thead>
+                    <tr>
+                      <th>Property</th>
+                      <th>Location</th>
+                      <th>Price</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <div class="prop-thumb-cell">
+                          <img src="images/property_villa1.png" alt="Modern Luxury Villa" class="prop-thumb" loading="lazy" />
+                          <span class="prop-name">Modern Luxury Villa</span>
+                        </div>
+                      </td>
+                      <td><span class="location-cell"><i class="fa-solid fa-location-dot"></i> Bangalore, KA</span></td>
+                      <td>₹ 2,45,00,000</td>
+                      <td><span class="badge badge-sale">For Sale</span></td>
+                      <td class="actions-cell">
+                        <button class="action-btn edit-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                        <button class="action-btn delete-btn" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="prop-thumb-cell">
+                          <img src="images/property_apartment1.png" alt="2BHK Apartment" class="prop-thumb" loading="lazy" />
+                          <span class="prop-name">2BHK Apartment</span>
+                        </div>
+                      </td>
+                      <td><span class="location-cell"><i class="fa-solid fa-location-dot"></i> Mumbai, MH</span></td>
+                      <td>₹ 85,00,000</td>
+                      <td><span class="badge badge-sale">For Sale</span></td>
+                      <td class="actions-cell">
+                        <button class="action-btn edit-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                        <button class="action-btn delete-btn" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="prop-thumb-cell">
+                          <img src="images/property_beachvilla.png" alt="Beachside Villa" class="prop-thumb" loading="lazy" />
+                          <span class="prop-name">Beachside Villa</span>
+                        </div>
+                      </td>
+                      <td><span class="location-cell"><i class="fa-solid fa-location-dot"></i> Goa, GA</span></td>
+                      <td>₹ 3,10,00,000</td>
+                      <td><span class="badge badge-rent">For Rent</span></td>
+                      <td class="actions-cell">
+                        <button class="action-btn edit-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                        <button class="action-btn delete-btn" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="prop-thumb-cell">
+                          <img src="images/property_apartment2.png" alt="3BHK Apartment" class="prop-thumb" loading="lazy" />
+                          <span class="prop-name">3BHK Apartment</span>
+                        </div>
+                      </td>
+                      <td><span class="location-cell"><i class="fa-solid fa-location-dot"></i> Pune, MH</span></td>
+                      <td>₹ 1,20,00,000</td>
+                      <td><span class="badge badge-sale">For Sale</span></td>
+                      <td class="actions-cell">
+                        <button class="action-btn edit-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                        <button class="action-btn delete-btn" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="prop-thumb-cell">
+                          <img src="images/property_penthouse.png" alt="Luxury Penthouse" class="prop-thumb" loading="lazy" />
+                          <span class="prop-name">Luxury Penthouse</span>
+                        </div>
+                      </td>
+                      <td><span class="location-cell"><i class="fa-solid fa-location-dot"></i> Delhi, DL</span></td>
+                      <td>₹ 4,75,00,000</td>
+                      <td><span class="badge badge-sale">For Sale</span></td>
+                      <td class="actions-cell">
+                        <button class="action-btn edit-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                        <button class="action-btn delete-btn" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-footer-action">
+                <button class="btn btn-primary" onclick="navigateTo('add-property-page')">
+                  <i class="fa-solid fa-plus"></i> Add New Property
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Chart + Inquiries -->
+          <div class="dashboard-col dashboard-col-right">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h2 class="card-title">Property Views</h2>
+                <div class="chart-period-select">
+                  <select id="chart-period" aria-label="Chart period">
+                    <option value="month">This Month</option>
+                    <option value="week">This Week</option>
+                    <option value="year">This Year</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down select-chevron"></i>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="views-chart" aria-label="Property views line chart"></canvas>
+              </div>
+            </div>
+
+            <div class="card inquiries-card">
+              <div class="card-header">
+                <h2 class="card-title">Recent Inquiries</h2>
+                <a href="#" class="card-action-link">View all</a>
+              </div>
+              <ul class="inquiry-list" aria-label="Recent inquiries">
+                <li class="inquiry-item">
+                  <div class="inquiry-avatar" style="--av-color:#4F46E5;">A</div>
+                  <div class="inquiry-info"><strong>Ankit Verma</strong><span>Modern Luxury Villa</span></div>
+                  <span class="inquiry-time">2m ago</span>
+                </li>
+                <li class="inquiry-item">
+                  <div class="inquiry-avatar" style="--av-color:#DB2777;">P</div>
+                  <div class="inquiry-info"><strong>Priya Singh</strong><span>2BHK Apartment</span></div>
+                  <span class="inquiry-time">15m ago</span>
+                </li>
+                <li class="inquiry-item">
+                  <div class="inquiry-avatar" style="--av-color:#059669;">S</div>
+                  <div class="inquiry-info"><strong>Sandeep Kumar</strong><span>Beachside Villa</span></div>
+                  <span class="inquiry-time">1h ago</span>
+                </li>
+                <li class="inquiry-item">
+                  <div class="inquiry-avatar" style="--av-color:#D97706;">R</div>
+                  <div class="inquiry-info"><strong>Rahul Mehta</strong><span>3BHK Apartment</span></div>
+                  <span class="inquiry-time">2h ago</span>
+                </li>
+                <li class="inquiry-item">
+                  <div class="inquiry-avatar" style="--av-color:#7C3AED;">N</div>
+                  <div class="inquiry-info"><strong>Neha Agarwal</strong><span>Luxury Penthouse</span></div>
+                  <span class="inquiry-time">3h ago</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ── PAGE 3: MY PROPERTIES ── -->
+      <main id="my-properties-page" class="page-content" role="main">
+        <div class="page-header">
+          <h1>My Properties</h1>
+          <p class="page-subtitle">Manage all your listed properties.</p>
+        </div>
+
+        <div class="prop-toolbar">
+          <div class="prop-search-wrap">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="search" id="prop-search" class="prop-search-input" placeholder="Search properties…" aria-label="Search properties" />
+          </div>
+          <div class="prop-filters">
+            <div class="select-wrap">
+              <select id="filter-status" aria-label="Filter by status">
+                <option value="">Status: All</option>
+                <option value="sale">For Sale</option>
+                <option value="rent">For Rent</option>
+              </select>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="select-wrap">
+              <select id="filter-type" aria-label="Filter by type">
+                <option value="">Type: All</option>
+                <option value="villa">Villa</option>
+                <option value="apartment">Apartment</option>
+                <option value="penthouse">Penthouse</option>
+                <option value="commercial">Commercial</option>
+              </select>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="navigateTo('add-property-page')">
+            <i class="fa-solid fa-plus"></i> Add Property
+          </button>
+        </div>
+
+        <div class="properties-grid" id="properties-grid">
+          <article class="prop-card" data-status="sale" data-type="villa">
+            <div class="prop-card-img-wrap">
+              <img src="images/property_villa1.png" alt="Modern Luxury Villa" loading="lazy" />
+              <span class="prop-card-badge badge-sale">For Sale</span>
+              <div class="prop-card-overlay">
+                <button class="overlay-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                <button class="overlay-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                <button class="overlay-btn overlay-btn-red" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+              </div>
+            </div>
+            <div class="prop-card-body">
+              <h3 class="prop-card-title">Modern Luxury Villa</h3>
+              <p class="prop-card-location"><i class="fa-solid fa-location-dot"></i> Bangalore, Karnataka</p>
+              <div class="prop-card-specs">
+                <span><i class="fa-solid fa-bed"></i> 4 BHK</span>
+                <span><i class="fa-solid fa-bath"></i> 3 Bath</span>
+                <span><i class="fa-solid fa-vector-square"></i> 3,200 sq.ft</span>
+              </div>
+              <div class="prop-card-footer">
+                <strong class="prop-price">₹ 2,45,00,000</strong>
+                <div class="prop-card-actions">
+                  <button class="action-btn edit-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                  <button class="action-btn view-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                  <button class="action-btn delete-btn" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="prop-card" data-status="sale" data-type="apartment">
+            <div class="prop-card-img-wrap">
+              <img src="images/property_apartment1.png" alt="2BHK Apartment" loading="lazy" />
+              <span class="prop-card-badge badge-sale">For Sale</span>
+              <div class="prop-card-overlay">
+                <button class="overlay-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                <button class="overlay-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                <button class="overlay-btn overlay-btn-red" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+              </div>
+            </div>
+            <div class="prop-card-body">
+              <h3 class="prop-card-title">2BHK Apartment</h3>
+              <p class="prop-card-location"><i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra</p>
+              <div class="prop-card-specs">
+                <span><i class="fa-solid fa-bed"></i> 2 BHK</span>
+                <span><i class="fa-solid fa-bath"></i> 2 Bath</span>
+                <span><i class="fa-solid fa-vector-square"></i> 1,050 sq.ft</span>
+              </div>
+              <div class="prop-card-footer">
+                <strong class="prop-price">₹ 85,00,000</strong>
+                <div class="prop-card-actions">
+                  <button class="action-btn edit-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                  <button class="action-btn view-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                  <button class="action-btn delete-btn" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="prop-card" data-status="rent" data-type="villa">
+            <div class="prop-card-img-wrap">
+              <img src="images/property_beachvilla.png" alt="Beachside Villa" loading="lazy" />
+              <span class="prop-card-badge badge-rent">For Rent</span>
+              <div class="prop-card-overlay">
+                <button class="overlay-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                <button class="overlay-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                <button class="overlay-btn overlay-btn-red" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+              </div>
+            </div>
+            <div class="prop-card-body">
+              <h3 class="prop-card-title">Beachside Villa</h3>
+              <p class="prop-card-location"><i class="fa-solid fa-location-dot"></i> Goa, Goa</p>
+              <div class="prop-card-specs">
+                <span><i class="fa-solid fa-bed"></i> 5 BHK</span>
+                <span><i class="fa-solid fa-bath"></i> 4 Bath</span>
+                <span><i class="fa-solid fa-vector-square"></i> 4,500 sq.ft</span>
+              </div>
+              <div class="prop-card-footer">
+                <strong class="prop-price">₹ 3,10,00,000</strong>
+                <div class="prop-card-actions">
+                  <button class="action-btn edit-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                  <button class="action-btn view-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                  <button class="action-btn delete-btn" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="prop-card" data-status="sale" data-type="apartment">
+            <div class="prop-card-img-wrap">
+              <img src="images/property_apartment2.png" alt="3BHK Apartment" loading="lazy" />
+              <span class="prop-card-badge badge-sale">For Sale</span>
+              <div class="prop-card-overlay">
+                <button class="overlay-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                <button class="overlay-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                <button class="overlay-btn overlay-btn-red" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+              </div>
+            </div>
+            <div class="prop-card-body">
+              <h3 class="prop-card-title">3BHK Apartment</h3>
+              <p class="prop-card-location"><i class="fa-solid fa-location-dot"></i> Pune, Maharashtra</p>
+              <div class="prop-card-specs">
+                <span><i class="fa-solid fa-bed"></i> 3 BHK</span>
+                <span><i class="fa-solid fa-bath"></i> 2 Bath</span>
+                <span><i class="fa-solid fa-vector-square"></i> 1,800 sq.ft</span>
+              </div>
+              <div class="prop-card-footer">
+                <strong class="prop-price">₹ 1,20,00,000</strong>
+                <div class="prop-card-actions">
+                  <button class="action-btn edit-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                  <button class="action-btn view-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                  <button class="action-btn delete-btn" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="prop-card" data-status="sale" data-type="penthouse">
+            <div class="prop-card-img-wrap">
+              <img src="images/property_penthouse.png" alt="Luxury Penthouse" loading="lazy" />
+              <span class="prop-card-badge badge-sale">For Sale</span>
+              <div class="prop-card-overlay">
+                <button class="overlay-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                <button class="overlay-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                <button class="overlay-btn overlay-btn-red" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+              </div>
+            </div>
+            <div class="prop-card-body">
+              <h3 class="prop-card-title">Luxury Penthouse</h3>
+              <p class="prop-card-location"><i class="fa-solid fa-location-dot"></i> Delhi, Delhi</p>
+              <div class="prop-card-specs">
+                <span><i class="fa-solid fa-bed"></i> 6 BHK</span>
+                <span><i class="fa-solid fa-bath"></i> 5 Bath</span>
+                <span><i class="fa-solid fa-vector-square"></i> 6,800 sq.ft</span>
+              </div>
+              <div class="prop-card-footer">
+                <strong class="prop-price">₹ 4,75,00,000</strong>
+                <div class="prop-card-actions">
+                  <button class="action-btn edit-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                  <button class="action-btn view-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                  <button class="action-btn delete-btn" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="prop-card" data-status="rent" data-type="apartment">
+            <div class="prop-card-img-wrap">
+              <img src="images/property_villa1.png" alt="Studio Apartment" loading="lazy" />
+              <span class="prop-card-badge badge-rent">For Rent</span>
+              <div class="prop-card-overlay">
+                <button class="overlay-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                <button class="overlay-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                <button class="overlay-btn overlay-btn-red" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+              </div>
+            </div>
+            <div class="prop-card-body">
+              <h3 class="prop-card-title">Studio Apartment</h3>
+              <p class="prop-card-location"><i class="fa-solid fa-location-dot"></i> Hyderabad, TS</p>
+              <div class="prop-card-specs">
+                <span><i class="fa-solid fa-bed"></i> 1 BHK</span>
+                <span><i class="fa-solid fa-bath"></i> 1 Bath</span>
+                <span><i class="fa-solid fa-vector-square"></i> 620 sq.ft</span>
+              </div>
+              <div class="prop-card-footer">
+                <strong class="prop-price">₹ 28,000/mo</strong>
+                <div class="prop-card-actions">
+                  <button class="action-btn edit-btn" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                  <button class="action-btn view-btn" title="View"><i class="fa-regular fa-eye"></i></button>
+                  <button class="action-btn delete-btn" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <nav class="pagination" id="properties-pagination" aria-label="Properties pagination">
+          <button class="page-btn" id="prev-page" disabled><i class="fa-solid fa-chevron-left"></i> Previous</button>
+          <div id="pagination-numbers" style="display:inline-flex; gap:6px;">
+            <button class="page-btn page-num active" data-page="1" aria-current="page">1</button>
+            <button class="page-btn page-num" data-page="2">2</button>
+            <button class="page-btn page-num" data-page="3">3</button>
+          </div>
+          <button class="page-btn" id="next-page">Next <i class="fa-solid fa-chevron-right"></i></button>
+        </nav>
+      </main>
+
+      <!-- ── PAGE 4: ADD PROPERTY ── -->
+      <main id="add-property-page" class="page-content" role="main">
+        <div class="page-header">
+          <h1>Add New Property</h1>
+          <p class="page-subtitle">Fill in the details below to list your property.</p>
+        </div>
+
+        <form id="add-property-form" class="add-prop-form" onsubmit="return false;">
+
+          <!-- Section 1: Basic Details -->
+          <div class="form-section card">
+            <div class="form-section-header">
+              <div class="form-section-icon"><i class="fa-solid fa-file-lines"></i></div>
+              <div>
+                <h2>Basic Details</h2>
+                <p>Enter the core information about your property.</p>
+              </div>
+            </div>
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label for="prop-title">Property Title <span class="required">*</span></label>
+                <input type="text" id="prop-title" placeholder="e.g. Modern Luxury Villa in Whitefield" />
+              </div>
+              <div class="form-group">
+                <label for="prop-type">Property Type <span class="required">*</span></label>
+                <div class="select-wrap full-width">
+                  <select id="prop-type">
+                    <option value="">Select type…</option>
+                    <option value="villa">Villa</option>
+                    <option value="apartment">Apartment</option>
+                    <option value="penthouse">Penthouse</option>
+                    <option value="commercial">Commercial</option>
+                    <option value="plot">Plot / Land</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Purpose <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option" for="purpose-sale">
+                    <input type="radio" name="purpose" id="purpose-sale" value="sale" checked />
+                    <span class="radio-custom"></span>For Sale
+                  </label>
+                  <label class="radio-option" for="purpose-rent">
+                    <input type="radio" name="purpose" id="purpose-rent" value="rent" />
+                    <span class="radio-custom"></span>For Rent
+                  </label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prop-price">Price (₹) <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <span class="input-prefix">₹</span>
+                  <input type="number" id="prop-price" placeholder="e.g. 24500000" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Location -->
+          <div class="form-section card">
+            <div class="form-section-header">
+              <div class="form-section-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+              <div>
+                <h2>Location</h2>
+                <p>Provide the full address of the property.</p>
+              </div>
+            </div>
+            <div class="form-grid form-grid-1">
+              <div class="form-group">
+                <label for="prop-address">Street Address <span class="required">*</span></label>
+                <input type="text" id="prop-address" placeholder="e.g. 42, Whitefield Main Road" />
+              </div>
+            </div>
+            <div class="form-grid form-grid-3">
+              <div class="form-group">
+                <label for="prop-city">City <span class="required">*</span></label>
+                <input type="text" id="prop-city" placeholder="e.g. Bangalore" />
+              </div>
+              <div class="form-group">
+                <label for="prop-state">State <span class="required">*</span></label>
+                <div class="select-wrap full-width">
+                  <select id="prop-state">
+                    <option value="">Select state…</option>
+                    <option>Karnataka</option>
+                    <option>Maharashtra</option>
+                    <option>Goa</option>
+                    <option>Delhi</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Gujarat</option>
+                    <option>Rajasthan</option>
+                    <option>Uttar Pradesh</option>
+                    <option>West Bengal</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prop-pincode">Pincode <span class="required">*</span></label>
+                <input type="text" id="prop-pincode" placeholder="e.g. 560066" maxlength="6" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Specifications -->
+          <div class="form-section card">
+            <div class="form-section-header">
+              <div class="form-section-icon"><i class="fa-solid fa-sliders"></i></div>
+              <div>
+                <h2>Specifications</h2>
+                <p>Describe the size and amenities of the property.</p>
+              </div>
+            </div>
+            <div class="form-grid form-grid-3">
+              <div class="form-group">
+                <label for="prop-beds">Bedrooms</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-bed input-icon"></i>
+                  <input type="number" id="prop-beds" placeholder="e.g. 3" min="0" max="20" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prop-baths">Bathrooms</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-bath input-icon"></i>
+                  <input type="number" id="prop-baths" placeholder="e.g. 2" min="0" max="20" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prop-area">Carpet Area (sq. ft.)</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-vector-square input-icon"></i>
+                  <input type="number" id="prop-area" placeholder="e.g. 1800" min="0" />
+                </div>
+              </div>
+            </div>
+            <div class="form-group amenities-group">
+              <label class="amenities-label">Amenities</label>
+              <div class="amenities-grid">
+                <label class="amenity-check" for="am-parking">
+                  <input type="checkbox" id="am-parking" /><span class="amenity-box"><i class="fa-solid fa-car-side"></i> Parking</span>
+                </label>
+                <label class="amenity-check" for="am-gym">
+                  <input type="checkbox" id="am-gym" /><span class="amenity-box"><i class="fa-solid fa-dumbbell"></i> Gym</span>
+                </label>
+                <label class="amenity-check" for="am-pool">
+                  <input type="checkbox" id="am-pool" /><span class="amenity-box"><i class="fa-solid fa-water-ladder"></i> Swimming Pool</span>
+                </label>
+                <label class="amenity-check" for="am-security">
+                  <input type="checkbox" id="am-security" /><span class="amenity-box"><i class="fa-solid fa-shield-halved"></i> Security</span>
+                </label>
+                <label class="amenity-check" for="am-garden">
+                  <input type="checkbox" id="am-garden" /><span class="amenity-box"><i class="fa-solid fa-seedling"></i> Garden</span>
+                </label>
+                <label class="amenity-check" for="am-elevator">
+                  <input type="checkbox" id="am-elevator" /><span class="amenity-box"><i class="fa-solid fa-elevator"></i> Elevator</span>
+                </label>
+                <label class="amenity-check" for="am-clubhouse">
+                  <input type="checkbox" id="am-clubhouse" /><span class="amenity-box"><i class="fa-solid fa-champagne-glasses"></i> Clubhouse</span>
+                </label>
+                <label class="amenity-check" for="am-wifi">
+                  <input type="checkbox" id="am-wifi" /><span class="amenity-box"><i class="fa-solid fa-wifi"></i> Wi-Fi Ready</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 4: Media -->
+          <div class="form-section card">
+            <div class="form-section-header">
+              <div class="form-section-icon"><i class="fa-solid fa-images"></i></div>
+              <div>
+                <h2>Property Photos</h2>
+                <p>Upload high-quality photos to attract buyers.</p>
+              </div>
+            </div>
+            <div class="upload-zone" id="upload-zone" role="button" tabindex="0" aria-label="Upload property photos">
+              <input type="file" id="photo-upload" accept="image/*" multiple class="upload-input" />
+              <div class="upload-placeholder" id="upload-placeholder">
+                <div class="upload-icon-wrap"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <p class="upload-title">Drag &amp; drop photos here</p>
+                <p class="upload-sub">or <span class="upload-browse">browse from device</span></p>
+                <p class="upload-hint">Supports: JPG, PNG, WEBP &middot; Max 10MB per file &middot; Up to 15 photos</p>
+              </div>
+              <div class="upload-preview" id="upload-preview"></div>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" onclick="navigateTo('my-properties-page')">
+              <i class="fa-solid fa-xmark"></i> Cancel
+            </button>
+            <button type="button" class="btn btn-secondary" id="save-draft-btn">
+              <i class="fa-regular fa-floppy-disk"></i> Save Draft
+            </button>
+            <button type="button" class="btn btn-primary" id="publish-btn">
+              <i class="fa-solid fa-paper-plane"></i> Publish Property
+            </button>
+          </div>
+
+        </form>
+      </main>
+
+    </div><!-- /.main-area -->
+  </div><!-- /#app-shell -->
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
